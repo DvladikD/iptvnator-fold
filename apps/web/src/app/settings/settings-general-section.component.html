@@ -203,6 +203,27 @@
                     ></mat-slide-toggle>
                 </div>
             </div>
+            <div class="setting-item" data-setting-id="fold-duplicate-channels">
+                <div class="setting-item__meta">
+                    <h4 id="fold-duplicate-channels-label">
+                        {{ 'SETTINGS.FOLD_DUPLICATE_CHANNELS' | translate }}
+                    </h4>
+                    <p id="fold-duplicate-channels-description">
+                        {{
+                            'SETTINGS.FOLD_DUPLICATE_CHANNELS_DESCRIPTION'
+                                | translate
+                        }}
+                    </p>
+                </div>
+                <div class="setting-item__control setting-item__toggle">
+                    <mat-slide-toggle
+                        formControlName="foldDuplicateChannels"
+                        aria-labelledby="fold-duplicate-channels-label"
+                        aria-describedby="fold-duplicate-channels-description"
+                        data-test-id="fold-duplicate-channels-toggle"
+                    ></mat-slide-toggle>
+                </div>
+            </div>
         </div>
     </section>
 

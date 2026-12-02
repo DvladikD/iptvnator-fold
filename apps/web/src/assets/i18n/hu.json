@@ -662,6 +662,8 @@
         "SHOW_EXTERNAL_PLAYBACK_BAR_DESCRIPTION": "Az asztali alkalmazásban maradjon látható a munkaterület alján a külső lejátszó állapotsávja.",
         "STRIP_COUNTRY_PREFIX": "Ország- és csoportelőtagok eltávolítása a csatornanevekből",
         "STRIP_COUNTRY_PREFIX_DESCRIPTION": "Eltávolítja az élő csatornák nevéből az olyan ország- vagy csoportelőtagokat, mint az „US | ” vagy az „UK - ”.",
+        "FOLD_DUPLICATE_CHANNELS": "Combine duplicate channels",
+        "FOLD_DUPLICATE_CHANNELS_DESCRIPTION": "Show only the first stream for channels with the same name. Turn off to see every alternative stream again.",
         "VERSION_DESCRIPTION": "Az alkalmazás jelenlegi verziója",
         "ABOUT_SUBTITLE": "Verzióadatok, a projekt hivatkozásai és az IPTVnator támogatási lehetőségei.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Beágyazott MPV-futtatókörnyezet",

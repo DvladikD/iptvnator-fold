@@ -57,7 +57,10 @@ import {
     PlaylistMeta,
     PlaylistRecentlyViewedItem,
 } from '@iptvnator/shared/interfaces';
-import { normalizeEpgUrls } from '@iptvnator/shared/m3u-utils';
+import {
+    foldDuplicateChannels,
+    normalizeEpgUrls,
+} from '@iptvnator/shared/m3u-utils';
 import { AllChannelsViewComponent } from './all-channels-view/all-channels-view.component';
 import { FavoritesViewComponent } from './favorites-view/favorites-view.component';
 import { GroupsViewComponent } from './groups-view/groups-view.component';
@@ -381,12 +384,14 @@ export class ChannelListContainerComponent implements OnInit, OnDestroy {
     private readonly visibleChannelList = computed(() => {
         const withheld = this.withheldGroupTitles();
         const channels = this.channelListSignal();
-        if (withheld.size === 0) {
-            return channels;
-        }
-        return channels.filter(
-            (channel) => !withheld.has(channel.group?.title ?? '')
-        );
+        const allowed = withheld.size
+            ? channels.filter(
+                  (channel) => !withheld.has(channel.group?.title ?? '')
+              )
+            : channels;
+        return this.settingsStore.foldDuplicateChannels?.()
+            ? foldDuplicateChannels(allowed)
+            : allowed;
     });
     private readonly visibleChannelList$ = toObservable(
         this.visibleChannelList

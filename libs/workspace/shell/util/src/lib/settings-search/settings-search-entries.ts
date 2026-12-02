@@ -1,14 +1,9 @@
 import { PLAYBACK_SETTINGS_SEARCH_ENTRIES } from './settings-search-entries-playback';
+import { FOLD_DUPLICATE_CHANNELS_SEARCH_ENTRY } from './settings-search-entries-fold';
 import { SettingsSearchEntry } from './settings-search.types';
-
 const DASHBOARD_KEYWORDS = ['dashboard', 'home', 'rail', 'row'];
 const SERVER_KEYWORDS = ['server', 'self-hosted', 'nas', 'sync', 'docker'];
-
-function dashboardRail(
-    id: string,
-    key: string,
-    keywords: readonly string[]
-): SettingsSearchEntry {
+function dashboardRail(id: string, key: string, keywords: readonly string[]): SettingsSearchEntry {
     return {
         id: `dashboard-rail-${id}`,
         section: 'dashboard',
@@ -19,12 +14,7 @@ function dashboardRail(
     };
 }
 
-/**
- * Every searchable settings row, in page order (section order, then row
- * order). Ties in search ranking keep this order, so results read like the
- * settings page itself. A unit test in the web app checks this list against
- * the `data-setting-id` anchors in the section templates.
- */
+/** Searchable rows in page order; a web test checks them against template anchors. */
 export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     {
         id: 'language',
@@ -55,6 +45,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
         descriptionKey: 'SETTINGS.STRIP_COUNTRY_PREFIX_DESCRIPTION',
         keywords: ['channel name', 'country', 'prefix', 'tag'],
     },
+    FOLD_DUPLICATE_CHANNELS_SEARCH_ENTRY,
     {
         id: 'portal-connectivity-guard',
         section: 'general',

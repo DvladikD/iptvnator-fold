@@ -107,6 +107,7 @@ export const DEFAULT_SETTINGS = {
     updateChannel: 'stable',
     showExternalPlaybackBar: true,
     stripCountryPrefix: false,
+    foldDuplicateChannels: true,
     theme: Theme.SystemTheme,
     themeAccent: null,
     systemLightTheme: Theme.LightTheme,

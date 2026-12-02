@@ -662,6 +662,8 @@
         "SHOW_EXTERNAL_PLAYBACK_BAR_DESCRIPTION": "خلي شريط حالة المشغل الخارجي ظاهر في الأسفل ديال مساحة العمل على سطح المكتب.",
         "STRIP_COUNTRY_PREFIX": "حيد بادئات البلد من أسماء القنوات",
         "STRIP_COUNTRY_PREFIX_DESCRIPTION": "كيحيد بادئات البلد/المجموعة بحال \"US | \" ولا \"UK - \" من أسماء قنوات البث المباشر فكامل التطبيق.",
+        "FOLD_DUPLICATE_CHANNELS": "Combine duplicate channels",
+        "FOLD_DUPLICATE_CHANNELS_DESCRIPTION": "Show only the first stream for channels with the same name. Turn off to see every alternative stream again.",
         "VERSION_DESCRIPTION": "الإصدار الحالي ديال التطبيق",
         "ABOUT_SUBTITLE": "الإصدار، روابط المشروع، وطرق دعم IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "وقت تشغيل MPV المدمج",

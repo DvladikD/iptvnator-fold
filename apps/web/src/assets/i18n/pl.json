@@ -662,6 +662,8 @@
         "SHOW_EXTERNAL_PLAYBACK_BAR_DESCRIPTION": "Pozostaw pasek statusu zewnętrznego odtwarzacza widoczny u dołu obszaru roboczego na komputerze.",
         "STRIP_COUNTRY_PREFIX": "Usuń prefiksy krajów z nazw kanałów",
         "STRIP_COUNTRY_PREFIX_DESCRIPTION": "Usuwa prefiksy kraju/grupy, takie jak \"US | \" lub \"UK - \", z nazw kanałów na żywo w całej aplikacji.",
+        "FOLD_DUPLICATE_CHANNELS": "Combine duplicate channels",
+        "FOLD_DUPLICATE_CHANNELS_DESCRIPTION": "Show only the first stream for channels with the same name. Turn off to see every alternative stream again.",
         "VERSION_DESCRIPTION": "Aktualna wersja aplikacji",
         "ABOUT_SUBTITLE": "Wersja, linki do projektu i sposoby wsparcia IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Środowisko wbudowanego MPV",

@@ -45,6 +45,17 @@ describe('settings form utils — strip country prefix', () => {
 
         expect(settings.stripCountryPrefix).toBe(false);
     });
+
+    it('folds duplicate channels by default and respects an explicit opt-out', () => {
+        const form = createSettingsForm(formBuilder, true);
+        expect(form.getRawValue().foldDuplicateChannels).toBe(true);
+
+        form.patchValue({ foldDuplicateChannels: false });
+        expect(
+            createSettingsFromFormValue(form, {} as Settings)
+                .foldDuplicateChannels
+        ).toBe(false);
+    });
 });
 
 describe('settings form utils — startup window mode', () => {

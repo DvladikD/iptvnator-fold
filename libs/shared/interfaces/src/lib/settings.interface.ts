@@ -218,6 +218,12 @@ export interface Settings {
     showExternalPlaybackBar?: boolean;
     /** Strip country/group prefixes like "US | " or "UK - " from channel names */
     stripCountryPrefix?: boolean;
+    /**
+     * Show only the first stream for channels with the same name. Useful with
+     * playlists that repeat a channel once per alternative stream. Default on;
+     * only an explicit false keeps every entry visible.
+     */
+    foldDuplicateChannels?: boolean;
     theme: Theme;
     /**
      * Accent colour laid over the theme (`THEME_ACCENTS` id). A missing or
