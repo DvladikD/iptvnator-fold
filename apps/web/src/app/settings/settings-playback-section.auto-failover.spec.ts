@@ -91,5 +91,6 @@ function createForm(player: VideoPlayer): FormGroup {
         vlcReuseInstance: new FormControl(false),
         recordingFolder: new FormControl(''),
         vodAutoFailover: new FormControl(false),
+        liveStreamAutoFailover: new FormControl(true),
     });
 }

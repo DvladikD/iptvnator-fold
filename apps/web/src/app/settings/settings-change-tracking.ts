@@ -26,6 +26,7 @@ export const SETTINGS_CONTROL_SECTIONS: Readonly<Record<string, string>> = {
     detailTrailerBackdrop: 'playback',
     fullscreenChannelPanel: 'playback',
     vodAutoFailover: 'playback',
+    liveStreamAutoFailover: 'playback',
     openStreamOnDoubleClick: 'playback',
     showExternalPlaybackBar: 'playback',
     embeddedMpvFrameCopy: 'playback',

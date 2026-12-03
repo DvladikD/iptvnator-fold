@@ -183,6 +183,16 @@ export interface Settings {
      */
     vodAutoFailover?: boolean;
     /**
+     * When a live M3U stream fails in the built-in web player, switch to
+     * another URL of the same channel instead of showing the error screen.
+     *
+     * Default on; missing values mean enabled, only an explicit `false`
+     * opts out. Each stream is tried at most once per channel/session, so
+     * this cannot loop — when they have all failed the diagnostic panel
+     * still appears. The switch is always announced with a toast.
+     */
+    liveStreamAutoFailover?: boolean;
+    /**
      * Present M3U entries recognized as movie files (by URL shape) in the
      * VOD detail view with TMDB metadata instead of the EPG zone. On by
      * default; missing values mean enabled. Only takes effect while TMDB

@@ -183,6 +183,14 @@ export const PLAYBACK_SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] =
             fallbackId: 'video-player',
         },
         {
+            id: 'live-stream-auto-failover',
+            section: 'playback',
+            labelKey: 'SETTINGS.LIVE_STREAM_AUTO_FAILOVER',
+            descriptionKey: 'SETTINGS.LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION',
+            keywords: ['failover', 'fallback', 'stream', 'channel', 'retry'],
+            fallbackId: 'video-player',
+        },
+        {
             id: 'stream-format',
             section: 'playback',
             labelKey: 'SETTINGS.STREAM_FORMAT',

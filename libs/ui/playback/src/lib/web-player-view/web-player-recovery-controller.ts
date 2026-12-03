@@ -42,6 +42,8 @@ export interface WebPlayerRecoveryControllerDeps {
     readonly resolvedIsLive: Signal<boolean>;
     readonly playbackExternallyTransferable: Signal<boolean>;
     readonly alternativeSourceCount: () => number;
+    /** Live host will switch streams on `playbackFailed` when this is true. */
+    readonly hasPendingStreamFailover?: () => boolean;
     readonly managedExternalPlayersAvailable: () => boolean;
     readonly tryAutoLiveFormat?: (issue: PlaybackDiagnostic) => boolean;
     readonly emitPlaybackFailed: (code: PlaybackDiagnosticCode) => void;
@@ -215,6 +217,14 @@ export class WebPlayerRecoveryController {
             return;
         }
         if (!recoverySession.recordFailure(binding)) {
+            return;
+        }
+        // A live host with untried streams of the same channel swaps the
+        // stream on this signal. Don't paint an error screen that is about to
+        // be replaced; when nothing is left to try the panel still appears.
+        if (this.deps.hasPendingStreamFailover?.()) {
+            this.clearDiagnostic();
+            this.deps.emitPlaybackFailed(issue.code);
             return;
         }
         this.diagnosticOwnerToken.set(this.diagnosticIntentToken());

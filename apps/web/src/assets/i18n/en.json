@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "When a playing stream drops, the embedded player reloads it with increasing delays, up to 6 attempts, before giving up. A stream that never started still needs a manual Retry.",
         "VOD_AUTO_FAILOVER": "Auto-switch source on playback error",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "When a movie fails to play and the same film exists in another playlist, switch to it automatically and keep the timecode. Off by default; the switch is always announced because another source can carry a different dub.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Auto-switch streams on playback error",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "When a live channel fails in the built-in web player, switch to another stream of the same channel instead of showing the error. On by default; every switch is announced.",
+        "LIVE_STREAM_SWITCHED": "Switched to another stream of {{name}}",
         "NAV_PARENTAL": "Parental lock",
         "PARENTAL_LOCK": {
             "TITLE": "Parental lock",

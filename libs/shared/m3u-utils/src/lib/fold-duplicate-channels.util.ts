@@ -30,3 +30,31 @@ export function foldDuplicateChannels(channels: Channel[]): Channel[] {
 
     return result;
 }
+
+/**
+ * Other URLs of the same live channel that have not been tried yet.
+ *
+ * The full (un-folded) playlist is the source: folding keeps only the
+ * preferred stream, which is exactly what a failover has to skip. Grouping
+ * uses {@link channelDuplicateKey}, and the active URL plus every URL in
+ * `triedUrls` are excluded so an automatic switch can never bounce between
+ * two broken streams. Unnamed entries group by URL and therefore have no
+ * alternatives.
+ */
+export function liveFailoverCandidates(
+    channels: readonly Channel[],
+    activeChannel: Channel | null | undefined,
+    triedUrls: ReadonlySet<string> = new Set()
+): Channel[] {
+    if (!activeChannel) {
+        return [];
+    }
+
+    const key = channelDuplicateKey(activeChannel);
+    return channels.filter(
+        (channel) =>
+            channel.url !== activeChannel.url &&
+            !triedUrls.has(channel.url) &&
+            channelDuplicateKey(channel) === key
+    );
+}

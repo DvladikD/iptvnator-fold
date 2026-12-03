@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Quando uma transmissão em reprodução é interrompida, o leitor integrado volta a carregá-la com intervalos crescentes, até 6 tentativas. Se a transmissão nunca chegou a iniciar, é necessário utilizar Tentar novamente manualmente.",
         "VOD_AUTO_FAILOVER": "Trocar de fonte automaticamente ao falhar a reprodução",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Quando um filme falha na reprodução e existe noutra playlist, muda automaticamente para essa fonte e mantém a posição. Desativado por predefinição. A mudança é sempre anunciada porque a outra fonte pode ter uma dobragem diferente.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Mudar de fluxo automaticamente",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "Quando um canal em direto falha no leitor web integrado, outro fluxo do mesmo canal é iniciado automaticamente em vez de mostrar o erro. Ativado por predefinição; cada mudança é anunciada.",
+        "LIVE_STREAM_SWITCHED": "Mudou para outro fluxo de {{name}}",
         "NAV_PARENTAL": "Controlo parental",
         "PARENTAL_LOCK": {
             "TITLE": "Controlo parental",

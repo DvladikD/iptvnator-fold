@@ -95,6 +95,7 @@ export const DEFAULT_SETTINGS = {
     playerUpNextCard: true,
     fullscreenChannelPanel: true,
     vodAutoFailover: false,
+    liveStreamAutoFailover: true,
     m3uVodDetails: true,
     ageRatingCountry: 'auto',
     streamFormat: StreamFormat.AutoStreamFormat,

@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Cuando un stream en reproducción se interrumpe, el reproductor integrado lo vuelve a cargar con intervalos cada vez más largos, hasta 6 intentos, antes de desistir. Un stream que nunca llegó a iniciarse sigue necesitando un Reintentar manual.",
         "VOD_AUTO_FAILOVER": "Cambiar de fuente automáticamente al fallar la reproducción",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Cuando una película no se puede reproducir y la misma película está en otra lista, cambia a ella automáticamente y conserva la posición de reproducción. Desactivado de forma predeterminada; el cambio siempre se avisa, porque otra fuente puede tener un doblaje distinto.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Cambiar automáticamente de stream",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "Si un canal en directo falla en el reproductor web integrado, se reproduce automáticamente otro stream del mismo canal en lugar de mostrar el error. Activado por defecto; cada cambio se anuncia.",
+        "LIVE_STREAM_SWITCHED": "Se cambió a otro stream de {{name}}",
         "NAV_PARENTAL": "Control parental",
         "PARENTAL_LOCK": {
             "TITLE": "Control parental",

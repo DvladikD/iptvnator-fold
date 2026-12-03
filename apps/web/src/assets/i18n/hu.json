@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Ha lejátszás közben megszakad az adatfolyam, a beágyazott lejátszó legfeljebb hat alkalommal, egyre hosszabb várakozás után próbálja újra betölteni. Ha a lejátszás el sem indult, az Újrapróbálkozás műveletet kézzel kell elindítani.",
         "VOD_AUTO_FAILOVER": "Automatikus forrásváltás lejátszási hiba esetén",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Ha egy film nem játszható le, de egy másik lejátszási listában is megtalálható, az alkalmazás automatikusan átválthat a másik forrásra, és megőrzi a lejátszási pozíciót. A funkció alapértelmezés szerint ki van kapcsolva. A váltásról mindig értesítés jelenik meg, mert az eltérő források más szinkronváltozatot tartalmazhatnak.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Automatikus streamváltás",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "Ha egy élő csatorna nem játszható le a beépített webes lejátszóban, a hibaüzenet helyett automatikusan ugyanazon csatorna másik streamjére vált. Alapértelmezés szerint bekapcsolva; minden váltás értesítést ad.",
+        "LIVE_STREAM_SWITCHED": "Váltás {{name}} másik streamjére",
         "NAV_PARENTAL": "Szülői felügyelet",
         "PARENTAL_LOCK": {
             "TITLE": "Szülői felügyelet",

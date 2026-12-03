@@ -197,6 +197,13 @@ export class WebPlayerViewComponent implements OnDestroy {
         null
     );
     readonly alternativeSources = input<VodSourceDescriptor[]>([]);
+    /**
+     * Untried streams of the same live channel (M3U hosts). The host switches
+     * to one of these on `playbackFailed`, so the error overlay is suppressed
+     * while this list is non-empty — it is only shown once every stream has
+     * failed.
+     */
+    readonly alternativeStreams = input<readonly Channel[]>([]);
     /** Channel/EPG snapshot for the embedded-MPV recording tracker. */
     readonly recordingMetadata = input<RecordingStartMetadata | null>(null);
 
@@ -316,6 +323,7 @@ export class WebPlayerViewComponent implements OnDestroy {
         resolvedIsLive: this.resolvedIsLive,
         playbackExternallyTransferable: this.playbackExternallyTransferable,
         alternativeSourceCount: () => this.alternativeSources().length,
+        hasPendingStreamFailover: () => this.alternativeStreams().length > 0,
         managedExternalPlayersAvailable: () =>
             this.runtime.supportsManagedExternalPlayers,
         tryAutoLiveFormat: (issue) => this.liveAutoFormat.tryFallback(issue),

@@ -115,6 +115,8 @@ export class StubWebPlayerViewComponent {
     readonly volume = input(1);
     readonly timelineSegments = input<unknown>(null);
     readonly recordingMetadata = input<RecordingStartMetadata | null>(null);
+    readonly alternativeStreams = input<readonly Channel[]>([]);
+    readonly playbackFailed = output<unknown>();
     readonly externalFallbackRequested = output<PlaybackFallbackRequest>();
     readonly recordingStopped = output<RecordingStoppedEvent>();
 }

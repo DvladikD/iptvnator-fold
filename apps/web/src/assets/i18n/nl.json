@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Wanneer een stream tijdens het afspelen wegvalt, laadt de ingebedde speler deze opnieuw met steeds langere tussenpozen, tot maximaal 6 pogingen, voordat hij het opgeeft. Voor een stream die nooit is gestart, blijft handmatig Opnieuw proberen nodig.",
         "VOD_AUTO_FAILOVER": "Automatisch van bron wisselen bij een afspeelfout",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Als een film niet kan worden afgespeeld en dezelfde film in een andere afspeellijst staat, wordt daar automatisch naar overgeschakeld met behoud van de afspeelpositie. Standaard uitgeschakeld; de wissel wordt altijd gemeld, omdat een andere bron een andere nasynchronisatie kan hebben.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Automatisch van stream wisselen",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "Als een livekanaal in de ingebouwde webspeler niet afspeelt, wordt automatisch een andere stream van hetzelfde kanaal gestart in plaats van een foutmelding. Standaard aan; elke wissel wordt gemeld.",
+        "LIVE_STREAM_SWITCHED": "Overgeschakeld naar een andere stream van {{name}}",
         "NAV_PARENTAL": "Ouderlijk toezicht",
         "PARENTAL_LOCK": {
             "TITLE": "Ouderlijk toezicht",

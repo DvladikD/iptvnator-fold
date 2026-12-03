@@ -76,6 +76,7 @@ export function createSettingsForm(
         playerUpNextCard: true,
         fullscreenChannelPanel: true,
         vodAutoFailover: false,
+        liveStreamAutoFailover: true,
         m3uVodDetails: true,
         ageRatingCountry: 'auto',
         ...(supportsEpg
@@ -256,6 +257,7 @@ export function createSettingsFromFormValue(
         playerUpNextCard: value.playerUpNextCard ?? true,
         fullscreenChannelPanel: value.fullscreenChannelPanel ?? true,
         vodAutoFailover: value.vodAutoFailover ?? false,
+        liveStreamAutoFailover: value.liveStreamAutoFailover !== false,
         m3uVodDetails: value.m3uVodDetails ?? true,
         ageRatingCountry: normalizeAgeRatingCountry(value.ageRatingCountry),
         streamFormat: value.streamFormat ?? StreamFormat.AutoStreamFormat,

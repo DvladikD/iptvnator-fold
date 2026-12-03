@@ -750,6 +750,39 @@
                     </div>
                 </div>
             }
+
+            <!-- Live failover is driven by the web player's playback failure
+                 diagnostic; external players never raise one. -->
+            @if (isWebPlayerSelected()) {
+                <div
+                    class="setting-item"
+                    data-setting-id="live-stream-auto-failover"
+                    data-test-id="live-stream-auto-failover-setting"
+                >
+                    <div class="setting-item__meta">
+                        <h4>
+                            {{
+                                'SETTINGS.LIVE_STREAM_AUTO_FAILOVER' | translate
+                            }}
+                        </h4>
+                        <p>
+                            {{
+                                'SETTINGS.LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION'
+                                    | translate
+                            }}
+                        </p>
+                    </div>
+                    <div class="setting-item__control setting-item__toggle">
+                        <mat-slide-toggle
+                            [aria-label]="
+                                'SETTINGS.LIVE_STREAM_AUTO_FAILOVER' | translate
+                            "
+                            formControlName="liveStreamAutoFailover"
+                            data-test-id="live-stream-auto-failover-toggle"
+                        ></mat-slide-toggle>
+                    </div>
+                </div>
+            }
         </div>
     </section>
 

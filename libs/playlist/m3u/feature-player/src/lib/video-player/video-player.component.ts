@@ -27,6 +27,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ResizableDirective } from '@iptvnator/ui/components';
 import {
     applyChannelNameStrip,
+    channelDuplicateKey,
+    liveFailoverCandidates,
     getM3uArchiveDays,
     getM3uCatchupWindowEndSeconds,
     extractDrmFromRaw,
@@ -120,6 +122,7 @@ import { M3uFavoriteFolderMenuService } from './m3u-favorite-folder-menu.service
 import {
     EpgPreferencesService,
     DataService,
+    NotificationService,
     ParentalLockService,
     PlaylistsService,
     RecordingsService,
@@ -255,6 +258,7 @@ export class VideoPlayerComponent
     private readonly runtime = inject(RuntimeCapabilitiesService);
     private readonly epgPreferences = inject(EpgPreferencesService);
     private readonly settingsStore = inject(SettingsStore);
+    private readonly notifications = inject(NotificationService);
     private readonly parentalLock = inject(ParentalLockService);
     private readonly storage = inject(StorageMap);
     private readonly store = inject(Store);
@@ -288,6 +292,23 @@ export class VideoPlayerComponent
     });
     readonly channels = this.store.selectSignal(selectChannels);
     readonly channelsLoading = this.store.selectSignal(selectChannelsLoading);
+    /** URLs already tried by the current live-failover chain. */
+    private readonly failoverTriedUrls = signal<ReadonlySet<string>>(new Set());
+    private failoverGroupKey = '';
+    /**
+     * Untried streams of the same channel, fed to the web player so it can
+     * suppress the error overlay while the host is about to switch streams.
+     * Empty when the setting is off or nothing is left to try.
+     */
+    readonly alternativeStreams = computed<Channel[]>(() =>
+        this.settingsStore.liveStreamAutoFailover?.() !== false
+            ? liveFailoverCandidates(
+                  this.channels(),
+                  this.activeChannel(),
+                  this.failoverTriedUrls()
+              )
+            : []
+    );
     readonly activePlaylistRecentItems = computed(
         () => this.playlistContext.activePlaylist()?.recentlyViewed ?? []
     );
@@ -1739,6 +1760,46 @@ export class VideoPlayerComponent
         );
         request.trackLaunch(launch);
         void launch;
+    }
+
+    /**
+     * The web player could not play the active live stream. Move to the next
+     * untried URL of the same channel instead of leaving its error overlay up.
+     * When every stream has failed, keep the overlay so the user still sees
+     * the diagnostic and its manual recovery options.
+     */
+    onLivePlaybackFailed(): void {
+        const active = this.activeChannel();
+        if (!active || this.settingsStore.liveStreamAutoFailover?.() === false) {
+            return;
+        }
+
+        const key = channelDuplicateKey(active);
+        // A user zap to another channel starts a fresh chain; the switches
+        // made by this handler must keep the tried set so streams cannot loop.
+        if (key !== this.failoverGroupKey) {
+            this.failoverGroupKey = key;
+            this.failoverTriedUrls.set(new Set());
+        }
+
+        const tried = new Set(this.failoverTriedUrls());
+        tried.add(active.url);
+        this.failoverTriedUrls.set(tried);
+
+        const next = liveFailoverCandidates(this.channels(), active, tried)[0];
+        if (!next) {
+            return;
+        }
+
+        this.store.dispatch(
+            ChannelActions.setActiveChannel({
+                channel: next,
+                startPlayback: true,
+            })
+        );
+        this.notifications.info('SETTINGS.LIVE_STREAM_SWITCHED', {
+            name: next.name?.trim() || active.name?.trim() || next.url,
+        });
     }
 
     private toLiveEpgPanelSummary(

@@ -129,6 +129,8 @@
                             [volume]="volume()"
                             [timelineSegments]="catchupTimelineSegments()"
                             [recordingMetadata]="recordingMetadata()"
+                            [alternativeStreams]="alternativeStreams()"
+                            (playbackFailed)="onLivePlaybackFailed()"
                             (externalFallbackRequested)="
                                 handleExternalFallbackRequest($event)
                             "

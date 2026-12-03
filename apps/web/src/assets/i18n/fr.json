@@ -813,6 +813,9 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Lorsqu'un flux en cours de lecture est interrompu, le lecteur intégré le recharge avec des délais croissants, jusqu'à 6 tentatives, avant d'abandonner. Un flux qui n'a jamais démarré doit toujours être relancé manuellement avec « Réessayer ».",
         "VOD_AUTO_FAILOVER": "Changer de source automatiquement en cas d'erreur de lecture",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Lorsqu'un film ne parvient pas à démarrer et que le même film existe dans une autre liste de lecture, bascule automatiquement vers celle-ci en conservant la position de lecture. Désactivé par défaut ; le changement est toujours annoncé, car une autre source peut proposer un doublage différent.",
+        "LIVE_STREAM_AUTO_FAILOVER": "Bascule automatique des flux",
+        "LIVE_STREAM_AUTO_FAILOVER_DESCRIPTION": "Si une chaîne en direct échoue dans le lecteur web intégré, un autre flux de la même chaîne est lancé automatiquement au lieu d'afficher l'erreur. Activé par défaut ; chaque changement est annoncé.",
+        "LIVE_STREAM_SWITCHED": "Basculé sur un autre flux de {{name}}",
         "NAV_PARENTAL": "Contrôle parental",
         "PARENTAL_LOCK": {
             "TITLE": "Contrôle parental",
